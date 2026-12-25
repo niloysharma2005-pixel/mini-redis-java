@@ -156,7 +156,20 @@ public class Store {
         }
         return entry.getList();
     }
-
+    /** Adds 1 to the number stored under the key (creates it as 1). Keeps any expiry. */
+    public synchronized long incr(String key) {
+        Entry entry = getLive(key);
+        if (entry == null) {
+            data.put(key, new Entry("1", null));
+            return 1;
+        }
+        if (entry.getType() != ValueType.STRING) {
+            throw new WrongTypeException();
+        }
+        long next = Math.addExact(Long.parseLong(entry.getValue()), 1);
+        data.put(key, new Entry(String.valueOf(next), entry.getExpiresAt()));
+        return next;
+    }
     /** Removes the key. Returns true if it existed, false if there was nothing to remove. */
     public synchronized boolean delete(String key) {
         return getLive(key) != null && data.remove(key) != null;
