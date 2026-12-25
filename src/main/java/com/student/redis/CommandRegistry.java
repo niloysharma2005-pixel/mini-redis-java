@@ -30,6 +30,7 @@ public class CommandRegistry {
         register("RPUSH", new RpushCommand(store));
         register("LPOP", new LpopCommand(store));
         register("LRANGE", new LrangeCommand(store));
+        register("INCR", new IncrCommand(store));
     }
 
     /** Adds a command under its (upper-case) name. */
